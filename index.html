@@ -1,117 +1,327 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shadow Mind Ethical Lab</title>
+<title>CYBER TEAM HELP  Ethical Lab</title>
 <style>
-:root{
- --neon:#22d3ee;
- --danger:#f43f5e;
- --bg:#020617;
+:root {
+  --neon: #22d3ee;
+  --danger: #f43f5e;
+  --bg: #020617;
 }
-*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{
- margin:0;
- background:url('shadow.jpg') center/cover no-repeat fixed;
- color:#e5e7eb;
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body {
+  margin: 0;
+  background: url('https://images.unsplash.com/photo-1557683316-973673baf926?w=1600') center/cover no-repeat fixed;
+  color: #e5e7eb;
 }
-.overlay{background:rgba(2,6,23,.88);min-height:100vh}
-header{display:flex;align-items:center;gap:15px;padding:20px}
-header img{width:60px}
-.glow{color:var(--neon);text-shadow:0 0 8px var(--neon),0 0 25px rgba(34,211,238,.6);animation:pulse 2s infinite alternate}
-@keyframes pulse{from{opacity:.7}to{opacity:1}}
-section{padding:25px}
-.card{background:#020617cc;border:1px solid var(--neon);border-radius:18px;padding:20px;margin-bottom:25px;box-shadow:0 0 25px rgba(34,211,238,.25)}
-.card h2{margin-top:0}
-button{background:linear-gradient(45deg,var(--neon),var(--danger));border:none;padding:10px 18px;border-radius:10px;color:#000;font-weight:bold;cursor:pointer}
-.tool-box{margin-top:15px;padding:15px;border:1px dashed var(--danger);border-radius:12px}
-input,textarea{width:100%;padding:10px;border-radius:8px;border:none;margin:8px 0}
-.chat{position:fixed;bottom:20px;right:20px;width:320px;background:#020617;border:1px solid var(--neon);border-radius:16px;box-shadow:0 0 25px rgba(34,211,238,.4)}
-.chat-header{padding:10px;color:var(--neon);font-weight:bold}
-.chat-body{max-height:260px;overflow:auto;padding:10px;font-size:14px}
-.chat-input{display:flex}
-.chat-input input{flex:1}
-footer{text-align:center;padding:20px;opacity:.8}
+.overlay { background: rgba(2,6,23,0.88); min-height: 100vh; padding-bottom: 80px; }
+header { display: flex; align-items: center; gap: 15px; padding: 20px 30px; }
+header img { width: 64px; border-radius: 12px; }
+.glow { color: var(--neon); text-shadow: 0 0 8px var(--neon), 0 0 25px rgba(34,211,238,0.6); animation: pulse 2s infinite alternate; }
+@keyframes pulse { from { opacity: 0.7; } to { opacity: 1; } }
+section { padding: 0 25px; max-width: 900px; margin: 0 auto; }
+.card {
+  background: #020617cc;
+  border: 1px solid var(--neon);
+  border-radius: 18px;
+  padding: 24px;
+  margin: 30px 0;
+  box-shadow: 0 0 25px rgba(34,211,238,0.25);
+}
+.card h2 { margin: 0 0 12px 0; }
+button {
+  background: linear-gradient(45deg, var(--neon), var(--danger));
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+button:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(244,63,94,0.6); }
+.tool-box { margin-top: 16px; padding: 18px; border: 1px dashed var(--danger); border-radius: 12px; background: rgba(244,63,94,0.08); }
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #4b5563;
+  margin: 10px 0;
+  background: #111827;
+  color: #e5e7eb;
+}
+.result { margin-top: 16px; padding: 12px; border-radius: 10px; background: rgba(34,211,238,0.12); border: 1px solid var(--neon); }
+.lang-select { position: absolute; top: 25px; right: 30px; }
+.lang-select button { padding: 8px 14px; margin-left: 8px; font-size: 0.9rem; }
+.chat {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 360px;
+  background: #020617;
+  border: 1px solid var(--neon);
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(34,211,238,0.35);
+  z-index: 1000;
+}
+.chat-header { padding: 12px 16px; background: rgba(34,211,238,0.15); color: var(--neon); font-weight: bold; border-radius: 16px 16px 0 0; }
+.chat-body { max-height: 320px; overflow-y: auto; padding: 12px; font-size: 14px; line-height: 1.5; }
+.chat-input { display: flex; padding: 10px; gap: 8px; }
+.chat-input input { flex: 1; }
+footer { text-align: center; padding: 30px 20px; opacity: 0.75; font-size: 0.9rem; }
 </style>
 </head>
 <body>
-<audio id="hackSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c0c17e4a1.mp3" preload="auto"></audio>
+
 <div class="overlay">
+
 <header>
-<img src="logo.png">
-<div>
-<h1 class="glow">SHADOW MIND</h1>
-<p id="subtitle"></p>
+  <img src="https://img.icons8.com/fluency/96/000000/hacker.png" alt="Logo">
+  <div>
+    <h1 class="glow">SHADOW MIND</h1>
+    <p id="subtitle"></p>
+  </div>
+</header>
+
+<div class="lang-select">
+  <button onclick="setLanguage('bn')">বাংলা</button>
+  <button onclick="setLanguage('en')">English</button>
 </div>
-</header><section class="card">
-<h2 class="glow" data-key="tool1">🔍 OSINT Mindset Tool</h2>
-<p data-key="tool1_desc"></p>
-<div class="tool-box">
-<input placeholder="Username / Email">
-<button onclick="alert(langText[lang].osintCheck)">Run Analysis</button>
+
+<section class="card">
+  <h2 class="glow" data-key="tool1">🔍 OSINT Mindset Tool</h2>
+  <p data-key="tool1_desc"></p>
+  <div class="tool-box">
+    <input id="osintInput" placeholder="Username / Email / Domain">
+    <button onclick="runOSINT()">Run Analysis</button>
+    <div id="osintResult" class="result" style="display:none;"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="glow" data-key="tool2">🔐 Password Logic Simulator</h2>
+  <p data-key="tool2_desc"></p>
+  <div class="tool-box">
+    <input id="passInput" type="text" placeholder="Enter password to test">
+    <button onclick="checkPassword()">Test Strength</button>
+    <div id="passResult" class="result" style="display:none;"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="glow" data-key="tool3">🧠 Phishing Awareness Lab</h2>
+  <p data-key="tool3_desc"></p>
+  <div class="tool-box">
+    <textarea id="phishInput" rows="4" placeholder="Paste suspicious message / email here"></textarea>
+    <button onclick="analyzePhishing()">Analyze Message</button>
+    <div id="phishResult" class="result" style="display:none;"></div>
+  </div>
+</section>
+
+<div class="chat">
+  <div class="chat-header">💬 Shadow Help</div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-input">
+    <input id="chatQ" placeholder="Ask anything... (osint, password, phishing)">
+    <button onclick="sendChat()">Send</button>
+  </div>
 </div>
-</section><section class="card">
-<h2 class="glow" data-key="tool2">🔐 Password Logic Simulator</h2>
-<p data-key="tool2_desc"></p>
-<div class="tool-box">
-<input placeholder="Password">
-<button onclick="alert(langText[lang].passCheck)">Test Strength</button>
+
+<footer>© SHADOW JOKER • Ethical Education & Awareness Only • 2025–2026</footer>
+
 </div>
-</section><section class="card">
-<h2 class="glow" data-key="tool3">🧠 Phishing Awareness Lab</h2>
-<p data-key="tool3_desc"></p>
-<div class="tool-box">
-<textarea placeholder="Paste message"></textarea>
-<button onclick="alert(langText[lang].phishCheck)">Analyze</button>
-</div>
-</section><div class="chat">
-<div class="chat-header">💬 Shadow Help</div>
-<div class="chat-body" id="chatBody"></div>
-<div class="chat-input">
-<input id="chatQ" placeholder="Ask about tools">
-<button onclick="chat()">Send</button>
-</div>
-</div><footer>© SHADOW JOKER • Ethical Education Only</footer>
-</div><script>
-const langText={
- bn:{
-  subtitle:'বাংলা ভাষায় নিরাপদভাবে ethical hacking mindset শেখানো',
-  tool1_desc:'OSINT মানে Open Source Intelligence। এই টুল শেখায় কিভাবে আইনগতভাবে পাবলিক তথ্য বিশ্লেষণ করা হয়।',
-  tool2_desc:'Password কীভাবে দুর্বল বা শক্তিশালী হয় তার লজিক্যাল ব্যাখ্যা ও চেক।',
-  tool3_desc:'ফিশিং মেসেজ চেনার বাস্তব উদাহরণ ও মানসিক ট্রিগার বিশ্লেষণ।',
-  osintCheck:'ডেমো রান: পাবলিক সোর্স বিশ্লেষণ করা হয়েছে',
-  passCheck:'Password strength: Medium (Demo)',
-  phishCheck:'High phishing indicators found (Demo)',
-  qa:{
-   'osint কি':'OSINT মানে ওপেন সোর্স থেকে তথ্য সংগ্রহের পদ্ধতি।',
-   'ethical hacking কি':'আইনগতভাবে নিরাপত্তা শেখা ও পরীক্ষা করা।'
+
+<script>
+const langText = {
+  bn: {
+    subtitle: 'বাংলায় নিরাপদে Ethical Hacking Mindset শিখুন',
+    tool1: '🔍 OSINT Mindset Tool',
+    tool1_desc: 'ওপেন সোর্স ইন্টেলিজেন্স (OSINT) দিয়ে পাবলিক তথ্য কীভাবে সংগ্রহ ও বিশ্লেষণ করা যায় — শুধুমাত্র আইনি ও নৈতিক উপায়ে।',
+    tool2: '🔐 Password Logic Simulator',
+    tool2_desc: 'পাসওয়ার্ড কতটা শক্তিশালী বা দুর্বল — লেন্থ, ক্যারেক্টার ধরন, কমন প্যাটার্ন বিশ্লেষণ করে দেখায়।',
+    tool3: '🧠 Phishing Awareness Lab',
+    tool3_desc: 'ফিশিং মেসেজ চেনার জন্য জরুরি সিগন্যাল (লিঙ্ক, জরুরি ভাষা, ভুল স্পেলিং, সন্দেহজনক অনুরোধ) চেক করে।',
+    osint_placeholder: 'ইউজারনেম / ইমেইল / ডোমেইন',
+    pass_placeholder: 'পাসওয়ার্ড লিখুন',
+    phish_placeholder: 'সন্দেহজনক মেসেজ / ইমেইল পেস্ট করুন',
+    run: 'চালান',
+    analyze: 'বিশ্লেষণ করুন',
+    strength_very_weak: 'খুবই দুর্বল — এখনই পরিবর্তন করুন!',
+    strength_weak: 'দুর্বল — উন্নতি করা দরকার',
+    strength_medium: 'মাঝারি — ভালো, কিন্তু আরও শক্ত করা যায়',
+    strength_strong: 'শক্তিশালী — ভালো কাজ!',
+    strength_very_strong: 'অত্যন্ত শক্তিশালী — চমৎকার!',
+    phishing_high: 'উচ্চ ফিশিং সন্দেহ — সাবধান!',
+    phishing_medium: 'মাঝারি সন্দেহ — সতর্ক থাকুন',
+    phishing_low: 'কম সন্দেহ — সম্ভবত নিরাপদ',
+    qa: {
+      'osint কি': 'OSINT মানে Open Source Intelligence — ইন্টারনেটে সবার জন্য উন্মুক্ত তথ্য থেকে গুরুত্বপূর্ণ তথ্য সংগ্রহের পদ্ধতি।',
+      'ethical hacking কি': 'আইন অনুমতি নিয়ে সিস্টেমের দুর্বলতা খুঁজে বের করে সুরক্ষা বাড়ানোর প্রক্রিয়া।',
+      'ফিশিং কি': 'ফেক ইমেইল/মেসেজ পাঠিয়ে গোপন তথ্য (পাসওয়ার্ড, কার্ড নম্বর) চুরি করার চেষ্টা।',
+      'ভালো পাসওয়ার্ড কেমন হওয়া উচিত': 'কমপক্ষে ১২+ অক্ষর, বড়-ছোট হাতের অক্ষর, সংখ্যা, স্পেশাল চিহ্ন — এবং কোনো ডিকশনারি শব্দ না থাকা।',
+      'osint কিভাবে শিখব': 'শুরুতে username, email দিয়ে people search, social media analysis, Google dorking শিখতে পারো।'
+    }
+  },
+  en: {
+    subtitle: 'Learn Ethical Hacking Mindset Safely in Bangla & English',
+    tool1: '🔍 OSINT Mindset Tool',
+    tool1_desc: 'Learn how to gather & analyze publicly available data using Open Source Intelligence — 100% legal & ethical way.',
+    tool2: '🔐 Password Logic Simulator',
+    tool2_desc: 'Checks password strength based on length, character variety, patterns and common passwords.',
+    tool3: '🧠 Phishing Awareness Lab',
+    tool3_desc: 'Analyzes messages for phishing red flags: urgency, suspicious links, grammar errors, fake requests etc.',
+    osint_placeholder: 'Username / Email / Domain',
+    pass_placeholder: 'Enter password to test',
+    phish_placeholder: 'Paste suspicious message / email here',
+    run: 'Run',
+    analyze: 'Analyze',
+    strength_very_weak: 'Very Weak — Change immediately!',
+    strength_weak: 'Weak — Needs improvement',
+    strength_medium: 'Medium — Decent, but can be stronger',
+    strength_strong: 'Strong — Good job!',
+    strength_very_strong: 'Very Strong — Excellent!',
+    phishing_high: 'High phishing risk — Be extremely careful!',
+    phishing_medium: 'Medium risk — Stay cautious',
+    phishing_low: 'Low risk — Likely safe',
+    qa: {
+      'what is osint': 'OSINT = Open Source Intelligence — collecting valuable information from publicly available sources.',
+      'what is ethical hacking': 'Legal process of finding & fixing security weaknesses with permission.',
+      'what is phishing': 'Tricking people into giving sensitive information through fake emails/messages.',
+      'how to make strong password': 'At least 12+ characters, mix of uppercase/lowercase, numbers, symbols — avoid dictionary words.',
+      'how to learn osint': 'Start with username/email lookup, social media analysis, Google advanced search (dorks).'
+    }
   }
- },
- en:{
-  subtitle:'Learn ethical hacking mindset safely',
-  tool1_desc:'OSINT means Open Source Intelligence. This teaches how to analyze public data legally.',
-  tool2_desc:'Logical explanation of password strength and testing method.',
-  tool3_desc:'Real examples of phishing messages and psychological triggers.',
-  osintCheck:'Demo run: Public source analyzed',
-  passCheck:'Password strength: Medium (Demo)',
-  phishCheck:'High phishing indicators found (Demo)',
-  qa:{
-   'what is osint':'OSINT is collecting intelligence from public sources.',
-   'what is ethical hacking':'Learning and testing security legally.'
-  }
- }
 };
-let lang='bn';
-document.getElementById('subtitle').innerText=langText[lang].subtitle;
-document.body.onclick=()=>document.getElementById('hackSound').play();
-function chat(){
- const q=document.getElementById('chatQ').value.toLowerCase();
- const body=document.getElementById('chatBody');
- body.innerHTML+=`<div>> ${q}</div>`;
- const a=langText[lang].qa[q]||'Answer will be added soon.';
- body.innerHTML+=`<div style="color:#22d3ee">${a}</div>`;
- document.getElementById('chatQ').value='';
- body.scrollTop=body.scrollHeight;
+
+let currentLang = 'bn';
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const key = el.getAttribute('data-key');
+    if (langText[lang][key]) el.innerText = langText[lang][key];
+  });
+  document.getElementById('subtitle').innerText = langText[lang].subtitle;
+  document.getElementById('osintInput').placeholder = langText[lang].osint_placeholder;
+  document.getElementById('passInput').placeholder = langText[lang].pass_placeholder;
+  document.getElementById('phishInput').placeholder = langText[lang].phish_placeholder;
+  document.querySelectorAll('button').forEach(btn => {
+    if (btn.innerText.includes('Run') || btn.innerText.includes('চালান')) btn.innerText = langText[lang].run;
+    if (btn.innerText.includes('Analyze') || btn.innerText.includes('বিশ্লেষণ')) btn.innerText = langText[lang].analyze;
+  });
 }
-</script></body>
+
+function runOSINT() {
+  const input = document.getElementById('osintInput').value.trim();
+  const resultDiv = document.getElementById('osintResult');
+  if (!input) {
+    resultDiv.innerHTML = currentLang === 'bn' ? 'কিছু লিখুন...' : 'Enter something...';
+    resultDiv.style.display = 'block';
+    return;
+  }
+  let msg = currentLang === 'bn' ?
+    `ডেমো OSINT বিশ্লেষণ (${input}):<br>• সোশ্যাল মিডিয়ায় খোঁজা হয়েছে<br>• পাবলিক রেকর্ড চেক করা হয়েছে<br>• সম্ভাব্য লিঙ্ক: people search sites` :
+    `Demo OSINT analysis for (${input}):<br>• Searched social media<br>• Checked public records<br>• Possible footprint found on people-search platforms`;
+  resultDiv.innerHTML = msg;
+  resultDiv.style.display = 'block';
+}
+
+function checkPassword() {
+  const pass = document.getElementById('passInput').value;
+  const resultDiv = document.getElementById('passResult');
+  if (!pass) {
+    resultDiv.innerHTML = currentLang === 'bn' ? 'পাসওয়ার্ড লিখুন...' : 'Enter a password...';
+    resultDiv.style.display = 'block';
+    return;
+  }
+
+  let score = 0;
+  if (pass.length >= 12) score += 3;
+  else if (pass.length >= 8) score += 2;
+  else score += 1;
+
+  if (/[A-Z]/.test(pass)) score++;
+  if (/[a-z]/.test(pass)) score++;
+  if (/\d/.test(pass)) score++;
+  if (/[^A-Za-z0-9]/.test(pass)) score++;
+
+  if (/(123|abc|password|qwerty|111|admin)/i.test(pass)) score -= 2;
+
+  let text, color;
+  if (score >= 7) { text = langText[currentLang].strength_very_strong; color = '#22d3ee'; }
+  else if (score >= 5) { text = langText[currentLang].strength_strong; color = '#6ee7b7'; }
+  else if (score >= 3) { text = langText[currentLang].strength_medium; color = '#fbbf24'; }
+  else if (score >= 2) { text = langText[currentLang].strength_weak; color = '#f87171'; }
+  else { text = langText[currentLang].strength_very_weak; color = '#ef4444'; }
+
+  resultDiv.innerHTML = `<strong style="color:${color}">${text}</strong><br>Score: ${score}/9`;
+  resultDiv.style.display = 'block';
+}
+
+function analyzePhishing() {
+  const text = document.getElementById('phishInput').value.toLowerCase();
+  const resultDiv = document.getElementById('phishResult');
+  if (!text) {
+    resultDiv.innerHTML = currentLang === 'bn' ? 'মেসেজ পেস্ট করুন...' : 'Paste a message...';
+    resultDiv.style.display = 'block';
+    return;
+  }
+
+  let score = 0;
+  const redFlags = [
+    /urgent|immediately|now|today|expire|account suspended/i,
+    /click here|verify|login|update|reset password/i,
+    /https?:\/\/[^\s]+/gi,
+    /dear user|dear customer|dear sir/i,
+    /\d{5,}|card|cvv|otp|password/i,
+    /wrong spelling|grammer error/i
+  ];
+
+  redFlags.forEach(regex => { if (regex.test(text)) score++; });
+
+  let textMsg, color;
+  if (score >= 4) { textMsg = langText[currentLang].phishing_high; color = '#ef4444'; }
+  else if (score >= 2) { textMsg = langText[currentLang].phishing_medium; color = '#f59e0b'; }
+  else { textMsg = langText[currentLang].phishing_low; color = '#10b981'; }
+
+  resultDiv.innerHTML = `<strong style="color:${color}">${textMsg}</strong><br>Detected ${score} suspicious indicators`;
+  resultDiv.style.display = 'block';
+}
+
+function sendChat() {
+  const input = document.getElementById('chatQ');
+  const q = input.value.trim().toLowerCase();
+  if (!q) return;
+
+  const body = document.getElementById('chatBody');
+  body.innerHTML += `<div style="text-align:right; color:#9ca3af;">You: ${q}</div>`;
+
+  let answer = langText[currentLang].qa[q];
+  if (!answer) {
+    // simple keyword match
+    if (q.includes('osint')) answer = langText[currentLang].qa['osint কি'] || langText[currentLang].qa['what is osint'];
+    else if (q.includes('ethical') || q.includes('হ্যাকিং')) answer = langText[currentLang].qa['ethical hacking কি'] || langText[currentLang].qa['what is ethical hacking'];
+    else if (q.includes('phish') || q.includes('ফিশিং')) answer = langText[currentLang].qa['ফিশিং কি'] || langText[currentLang].qa['what is phishing'];
+    else if (q.includes('password') || q.includes('পাসওয়ার্ড')) answer = langText[currentLang].qa['ভালো পাসওয়ার্ড কেমন হওয়া উচিত'] || langText[currentLang].qa['how to make strong password'];
+    else answer = currentLang === 'bn' ? 'উত্তর শীঘ্রই যোগ করা হবে। আরও বিস্তারিত প্রশ্ন করুন।' : 'Answer coming soon. Try asking more specifically.';
+  }
+
+  body.innerHTML += `<div style="color:var(--neon)">Shadow: ${answer}</div><br>`;
+  input.value = '';
+  body.scrollTop = body.scrollHeight;
+}
+
+// Init
+setLanguage('bn');
+
+// Optional sound on interaction
+document.body.addEventListener('click', () => {
+  const snd = new Audio('https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c0c17e4a1.mp3');
+  snd.volume = 0.15;
+  snd.play().catch(()=>{});
+}, {once: true});
+</script>
+</body>
 </html>
