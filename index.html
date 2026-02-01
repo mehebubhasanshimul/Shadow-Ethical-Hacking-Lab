@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadow Mind – Ethical Lab 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Noto+Sans+Bengali:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Noto Sans Bengali',sans-serif;
+  color:#e5e7eb;
+  background:url('shadow.jpg') no-repeat center center fixed;
+  background-size:cover;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.overlay{background:rgba(0,0,0,.75);min-height:100vh}
+header{
+  text-align:center;
+  padding:40px 20px;
+}
+header img{width:90px;margin-bottom:10px}
+header h1{
+  font-family:'Share Tech Mono',monospace;
+  font-size:2.5rem;
+  color:#22d3ee;
+  text-shadow:0 0 20px rgba(34,211,238,.8);
+}
+header p{color:#cbd5f5;margin-top:8px}
+.levels{margin-top:15px;font-size:.9rem;color:#a5f3fc}
+.container{max-width:1200px;margin:30px auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{
+  background:rgba(2,6,23,.85);
+  border-radius:20px;
+  padding:22px;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 0 25px rgba(0,0,0,.6);
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 0 35px rgba(34,211,238,.5)}
+.card h3{color:#22d3ee;margin-bottom:6px}
+.card span{font-size:.8rem;color:#94a3b8}
+.tool{display:none;margin-top:30px;background:rgba(2,6,23,.9);border-radius:22px;padding:25px}
+textarea,input{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:none;background:#020617;color:#e5e7eb}
+button{margin-top:15px;padding:10px 22px;border:none;border-radius:25px;background:#22d3ee;color:#000;font-weight:600;cursor:pointer}
+.result{margin-top:15px;color:#a5f3fc;font-size:.95rem;line-height:1.6}
+.chatbox{
+  margin-top:30px;
+  background:rgba(15,23,42,.95);
+  border-radius:20px;
+  padding:20px;
+}
+.chatlog{max-height:250px;overflow-y:auto;font-size:.9rem}
+.chatlog div{margin-bottom:10px}
+.chatlog b{color:#22d3ee}
+footer{text-align:center;padding:30px;font-size:.85rem;color:#94a3b8}
+.matrix{
+  position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(34,211,238,.05),rgba(0,0,0,.9));
+}
+</style>
+</head>
+<body>
+<!-- LANGUAGE POPUP -->
+<div id="langPopup" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:9999">
+  <div style="background:#020617;padding:30px;border-radius:20px;text-align:center;box-shadow:0 0 30px rgba(34,211,238,.6)">
+    <h3 style="color:#22d3ee;margin-bottom:15px">🌐 Select Language</h3>
+    <button onclick="setLang('bn')" style="margin:5px">বাংলা</button>
+    <button onclick="setLang('en')" style="margin:5px">English</button>
+  </div>
+</div>
+<div class="matrix"></div>
+<div class="overlay">
+<header>
+  <img src="logo.png" alt="Shadow Mind Logo">
+  <h1>SHADOW MIND – ETHICAL LAB</h1>
+  <p>বাংলা ভাষায় নিরাপদভাবে ethical hacking mindset শেখানো</p>
+  <div class="levels">Level System: Beginner → Intermediate → Pro</div>
+</header><div class="container">
+<div class="grid">
+  <div class="card" onclick="openTool('method')">
+    <h3>🔍 Method Analyzer</h3>
+    <span>Level: Beginner</span>
+    <p>ভাইরাল bypass কেন fake হয় – real example সহ</p>
+  </div>
+  <div class="card" onclick="openTool('phishing')">
+    <h3>🎯 Phishing Brain Trainer</h3>
+    <span>Level: Beginner</span>
+    <p>Real SMS বনাম Scam message চিনে নেওয়া</p>
+  </div>
+  <div class="card" onclick="openTool('password')">
+    <h3>🔐 Password Death Checker</h3>
+    <span>Level: Intermediate</span>
+    <p>Password mistake & 2026 rule</p>
+  </div>
+  <div class="card" onclick="openTool('osint')">
+    <h3>🌐 OSINT Thinking Lab</h3>
+    <span>Level: Intermediate</span>
+    <p>Legal intelligence mindset</p>
+  </div>
+  <div class="card" onclick="openTool('bug')">
+    <h3>🛡️ Bug Bounty Mindset</h3>
+    <span>Level: Pro</span>
+    <p>Exploit ছাড়াই risk চিন্তাধারা</p>
+  </div>
+</div><!-- TOOLS CONTENT --><div id="method" class="tool">
+<h3>Method Analyzer – Real Example</h3>
+<p>উদাহরণ: “OTP bypass using airplane mode”</p>
+<button onclick="methodEx()">Explain Why Fake</button>
+<div class="result" id="methodR"></div>
+</div><div id="phishing" class="tool">
+<h3>Phishing Brain Trainer</h3>
+<p>SMS: “আপনার বিকাশ একাউন্ট স্থগিত, এখনই লগইন করুন”</p>
+<button onclick="phish(true)">Fake</button>
+<button onclick="phish(false)">Real</button>
+<div class="result" id="phishR"></div>
+</div><div id="password" class="tool">
+<h3>Password Death Checker</h3>
+<input type="password" placeholder="Password লিখুন">
+<button onclick="passEx()">Analyze</button>
+<div class="result" id="passR"></div>
+</div><div id="osint" class="tool">
+<h3>OSINT Thinking Lab</h3>
+<p>Scenario: সন্দেহজনক Facebook profile</p>
+<button onclick="osintEx()">Legal Analysis</button>
+<div class="result" id="osintR"></div>
+</div><div id="bug" class="tool">
+<h3>Bug Bounty Mindset</h3>
+<p>Login form এ attacker প্রথম কী দেখে?</p>
+<button onclick="bugEx()">Show Mindset</button>
+<div class="result" id="bugR"></div>
+</div><!-- CHATBOX --><div class="chatbox">
+<h3>💬 Shadow Mind Help Chat</h3>
+<div class="chatlog" id="chatlog"></div>
+<input id="q" placeholder="Tool বা security নিয়ে প্রশ্ন করুন">
+<button onclick="ask()">Ask</button>
+</div>
+</div><footer>
+Soft Monetization Idea: <br>
+• Verified Member Badge • Private Update Feed • Support Shadow Mind (Donation) <br>
+© 2026 Shadow Mind • Powered by SHADOW JOKER
+</footer>
+</div><script>
+let lang='bn';
+const text={
+ bn:{
+  title:'বাংলা ভাষায় নিরাপদভাবে ethical hacking mindset শেখানো',
+  enter:'All-in-One Ethical Platform 2026'
+ },
+ en:{
+  title:'Learn ethical hacking mindset safely in Bengali & English',
+  enter:'All-in-One Ethical Platform 2026'
+ }
+};
+function setLang(l){
+ lang=l;
+ document.getElementById('langPopup').style.display='none';
+ document.querySelector('header p').innerText=text[l].title;
+}
+
+function openTool(id){document.querySelectorAll('.tool').forEach(t=>t.style.display='none');document.getElementById(id).style.display='block'}
+function methodEx(){methodR.innerText='এই মেথড fake কারণ OTP server-side verify হয়। airplane mode client-side trick, backend effect নাই।'}
+function phish(f){phishR.innerText=f?'✅ Scam। ভয় দেখানো ও লিংক দেওয়া phishing এর লক্ষণ।':'❌ ভুল। ব্যাংক SMS এ লিংক দেয় না।'}
+function passEx(){passR.innerText='⚠️ Common pattern, length কম। 2026-এ password manager + unique password জরুরি।'}
+function osintEx(){osintR.innerText='Legal: profile photo reverse search, public post, username reuse। Illegal: private inbox access।'}
+function bugEx(){bugR.innerText='Attacker logic flaw, rate-limit, auth flow বোঝে। exploit শেখা নয়, risk চিন্তা করাই লক্ষ্য।'}
+
+const qa=[
+['এই টুলগুলো কি লিগাল?','হ্যাঁ। সবগুলো awareness ও mindset শেখানোর জন্য।'],
+['আমি কি real hacking শিখবো?','না। আপনি defensive thinking শিখবেন।'],
+['OSINT কি?','Open Source Intelligence – লিগাল তথ্য বিশ্লেষণ।'],
+['Bug bounty মানে কি?','Company permission নিয়ে vulnerability খোঁজা।'],
+['Phishing কিভাবে চিনবো?','ভয়, তাড়া, লিংক – এই ৩টা লক্ষণ।'],
+];
+function ask(){
+  let q=document.getElementById('q').value.toLowerCase();
+  let a='এই প্রশ্নটি advanced। ভবিষ্যৎ আপডেটে আসবে।';
+  qa.forEach(x=>{if(q.includes(x[0].split(' ')[0]))a=x[1]});
+  chatlog.innerHTML+=`<div><b>You:</b> ${q}</div><div><b>Shadow Mind:</b> ${a}</div>`;
+  document.getElementById('q').value='';
+}
+</script></body>
+</html>
